@@ -7,10 +7,7 @@ RUN pnpm --filter api install --frozen-lockfile
 COPY apps/api apps/api
 RUN DATABASE_URL=postgresql://build:build@localhost:5432/build pnpm --filter api build \
     && test -f apps/api/dist/main.js
-# Prisma CLI también se necesita al arrancar para aplicar las migraciones.
-RUN node -e 'const fs = require("node:fs"); const path = "apps/api/package.json"; const pkg = JSON.parse(fs.readFileSync(path)); pkg.dependencies.prisma = pkg.devDependencies.prisma; delete pkg.devDependencies.prisma; fs.writeFileSync(path, JSON.stringify(pkg));' \
-    && pnpm install --lockfile-only --ignore-scripts \
-    && pnpm --filter api deploy --prod /runtime
+RUN pnpm --filter api deploy --prod /runtime
 
 FROM node:22-alpine AS runtime
 RUN apk add --no-cache openssl
