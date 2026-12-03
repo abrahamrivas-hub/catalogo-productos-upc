@@ -1,9 +1,5 @@
-import { UnderConstruction } from "@/components/under-construction";
+import { SessionRedirect } from "@/components/session-redirect";
 
 export default function Home() {
-  return (
-    <main>
-      <UnderConstruction />
-    </main>
-  );
+  return <SessionRedirect />;
 }
