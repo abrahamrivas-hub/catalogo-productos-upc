@@ -47,8 +47,9 @@ Commits, tamaño de la imagen, salida real de todo lo anterior, desviaciones y d
 
 ## Resultado
 
-Pendiente.
+Commits `56f9885` (Dockerfile), `92c4a33` (servicio `api` bajo `app`), `05176e8` (running-locally). Verificado por el worker
+con `--no-deps` en :3003, `healthy`, `db` sin recrear.
 
 ## Revisión
 
-Pendiente.
+Modificado — el Dockerfile reescribía `package.json` y regeneraba el lockfile dentro de la imagen; se corrigió con el prompt 017.

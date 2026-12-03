@@ -21,8 +21,14 @@ pruebas contra { accessToken }, que es lo que pide el PDF.»
 
 ## Resultado
 
-Pendiente.
+HU-E1 integrada (merge `23466ed`) y HU-E2 integrada (merge `c272336`) en `dev`. Verificación final del coordinador en un
+worktree limpio de `dev`: `pnpm build`, `pnpm lint` y `pnpm test` (3 suites, 46 pruebas) en verde. Las pruebas se validaron
+con 7 mutaciones de la API (sin `@Roles('admin')` en POST, guard JWT abierto, P2002 sin 409, sin validar subcategoría,
+UPC de 11 dígitos, login sin comparar clave, 500 con detalle): todas detectadas. Docker: servicio `api` solo con
+`--profile app`, contenedor `healthy`, `/health` 200, login `{ accessToken }`, 109 productos, manager DELETE → 403,
+`migrate deploy` sin pendientes; `db` sin recrear.
 
 ## Revisión
 
-Pendiente.
+Aceptado. Hallazgo previo, no causado por HU-E2: `prueba-upc-db` se creó desde `~/Downloads/paquete_candidato`, por lo que
+`docker compose up -d` desde el repo lo recrearía (el volumen `prueba-upc_pgdata` conserva los datos). No se ejecutó.

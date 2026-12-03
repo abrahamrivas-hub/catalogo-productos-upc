@@ -19,8 +19,9 @@ Reporta con worker_done la salida real y los hashes.
 
 ## Resultado
 
-Pendiente.
+Commits `e4e3492` (`prisma` a dependencies, misma versión 7.10.1) y `9faadfa` (imagen con el lockfile versionado y
+`pnpm deploy --prod`). Verificación repetida por el worker y por el coordinador desde el checkout principal.
 
 ## Revisión
 
-Pendiente.
+Aceptado.

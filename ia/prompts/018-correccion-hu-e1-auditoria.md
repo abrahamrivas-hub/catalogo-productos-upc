@@ -19,8 +19,9 @@ Reporta con worker_done la salida real y el hash.
 
 ## Resultado
 
-Pendiente.
+Commit `4e754aa`: POST y PATCH con `addedBy`/`modifiedBy`/`dateAdded` del cliente → 201/200 y Prisma recibe el usuario del
+token y fechas del servidor; campo desconocido → 400. 46 pruebas, 0 `failing`.
 
 ## Revisión
 
-Pendiente.
+Aceptado.

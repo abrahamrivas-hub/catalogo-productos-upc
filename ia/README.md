@@ -33,6 +33,11 @@ El reparto de roles y el formato de registro están en `../docs/orquestacion.md`
 | 2026-12-03 | Claude → Codex | 011 | Front: login, sesión, listado, detalle, eliminar admin | Aceptado | Revisado por el coordinador; probado en navegador con admin y manager |
 | 2026-12-03 | Claude → Codex | 012 | CORS para probar en 3011 | Modificado | `CORS_ORIGIN` admite lista; la API se cayó por un `build` en el checkout con watch y se reinició |
 | 2026-12-03 | Claude → Codex | 013 | Revisión cruzada de la API | Aceptado | Sin bloqueantes; se corrigieron el 5xx con detalle expuesto (D6), textos en inglés y `body.token` en GET |
+| 2026-12-03 | Claude | 014 | HU-E1 y HU-E2; login con `{ accessToken }` | Aceptado | El candidato aclaró que `dev` ya devolvía `{ accessToken }` (`6216e41`); el coordinador había leído una versión vieja |
+| 2026-12-03 | Claude → Codex | 015 | Pruebas Jest con Prisma mockeado | Modificado | Un caso marcado como bug era el comportamiento aprobado (D10); validadas con 7 mutaciones |
+| 2026-12-03 | Claude → Codex | 016 | API en Docker bajo el profile `app` | Modificado | El Dockerfile reescribía el manifiesto y el lockfile dentro de la imagen |
+| 2026-12-03 | Claude → Codex | 017 | `prisma` a dependencies y Dockerfile con lockfile versionado | Aceptado | Imagen reproducible y fácil de explicar |
+| 2026-12-03 | Claude → Codex | 018 | Prueba de auditoría asignada por el servidor | Aceptado | Sustituye el `it.failing` |
 
 ## Reglas de la bitácora
 

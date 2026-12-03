@@ -55,8 +55,10 @@ Commits, lista de casos cubiertos (archivo y nombre de la prueba), salida real, 
 
 ## Resultado
 
-Pendiente.
+Commits `432803a` (refactor `configureApp`), `5bc9a0e` (auth), `b4e04ea` (productos), `83ee84f` (`pnpm test` en la raíz). 45
+pruebas; Codex marcó `addedBy` extra → 201 como bug con `it.failing`.
 
 ## Revisión
 
-Pendiente.
+Modificado — no era un bug: `7f2af41` acepta la auditoría del Front y el servidor la ignora (D10). Se corrigió la prueba
+con el prompt 018 y se alineó el contrato (`3686d97`).
