@@ -22,4 +22,4 @@ Primer AGENTS.md con reglas, fases y reparto Claude/Codex.
 ## Revisión
 
 Modificado — el candidato rehízo las reglas con Codex (plan en `ia/planes/001-plan-y-reglas.md`) y luego pidió
-basarlas en el formato de su proyecto multitenant (prompt 006).
+basarlas en el formato de su proyecto multitenant: `AGENTS.md` como índice, `CLAUDE.md` con `@AGENTS.md` y `docs/`.

@@ -21,12 +21,12 @@ El reparto de roles y el formato de registro están en `../docs/orquestacion.md`
 
 | Fecha | Herramienta | Prompt | Propuesta | Decisión | Motivo |
 | ----- | ----------- | ------ | --------- | -------- | ------ |
-| 2026-12-03 | Codex | 001 | Plan inicial y reglas | Aceptado como base | Cubre requisitos y contradicciones del PDF |
-| 2026-12-03 | Claude | 002 | Análisis del PDF y CSV, primer AGENTS.md | Modificado | Se reorganizó con el formato del proyecto multitenant |
-| 2026-12-03 | Claude | 003 | Nombre `catalogo-productos-upc` | Aceptado | Descriptivo, sin nombre de la empresa |
-| 2026-12-03 | Claude | 004 | Comandos de scaffold con npm y Tailwind | Modificado | El candidato eligió pnpm y Ant Design v6 |
-| 2026-12-03 | Claude | 006 | AGENTS.md índice + docs/ + registro de prompts | Pendiente de revisión | — |
-| 2026-12-03 | Claude | 007 | ORM: TypeORM o Prisma | Prisma (D0c aprobada) | Elegido por el candidato al despachar el scaffold |
+| 2026-12-03 | Codex | 001 | Plan inicial, reglas y verificación del entorno | Aceptado como base | Cubre requisitos y contradicciones del PDF |
+| 2026-12-03 | Claude | 002 | Análisis del PDF y CSV, primer AGENTS.md | Modificado | Se reorganizó con el formato del proyecto multitenant, pnpm y Ant Design v6 |
+| 2026-12-03 | Claude (Orca) | 003 | Scaffold de API y Web con conexión a PostgreSQL; ORM sin definir | Modificado | El candidato completó el ORM: Prisma (D0c) |
+| 2026-12-03 | Claude → Codex | 004 | Spec de scaffold para Codex | Modificado | Entregado y verificado; la revisión encontró un import interno de antd y README sobrantes |
+| 2026-12-03 | Claude → Codex | 005 | Correcciones de revisión | Modificado | El import público rompió el build en un Server Component |
+| 2026-12-03 | Codex → Claude | 006 | `"use client"` en `page.tsx` | Descartado | Convención web #9; se movió a una hoja cliente. Integrado en `dev` (`38e1a7d`) |
 
 ## Reglas de la bitácora
 

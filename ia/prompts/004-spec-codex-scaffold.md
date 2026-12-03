@@ -1,9 +1,9 @@
-# 008 · Spec a Codex: scaffold de API, Web y conexión a PostgreSQL
+# 004 · Spec a Codex: scaffold de API, Web y conexión a PostgreSQL
 
 - Fecha: 2026-12-03 (UTC-6)
 - Autor: coordinador (Claude)
 - Herramienta: Orca → codex
-- Contexto: Fase 0, derivado del prompt 007
+- Contexto: Fase 0, derivado del prompt 003
 
 ## Prompt
 
@@ -65,8 +65,16 @@ Commits, versiones instaladas (NestJS, Prisma, Next.js, React, antd, TanStack Qu
 
 ## Resultado
 
-Pendiente.
+Codex entregó 9 commits (`f4db5cd`..`ab519ba`): workspaces pnpm, NestJS 12 + Prisma 7.10.1 (`prisma.config.ts`,
+`prisma-client`, `@prisma/adapter-pg`), `GET /health` (200/503), Next.js 16.5 + antd 6.7 + TanStack Query 5 en :3001,
+`docs/running-locally.md`. Evidencia del worker: install, build y lint en verde; `/health` → 200 en :3002; web → 200 en :3001;
+503 comprobado con consulta simulada (no con la base caída).
+Desviaciones justificadas: Prisma 7.10.1 fijo porque `latest` es 8.0.0-rc; se quitaron `cacheComponents` y
+`partialPrefetching` del scaffold de Next porque rompían el prerender con antd; ESLint 9 porque los plugins de Next
+no aceptan la 10; se retiró `@nestjs/mau`.
 
 ## Revisión
 
-Pendiente.
+Modificado — en la revisión del coordinador se detectó un import interno de antd (`antd/es/typography/Title`) y
+README generados por los CLIs; se corrigieron con el prompt 005. Se conservaron `apps/*/AGENTS.md` de los CLIs
+(pendiente de decisión del candidato).

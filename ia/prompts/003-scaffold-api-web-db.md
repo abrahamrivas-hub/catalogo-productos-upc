@@ -1,4 +1,4 @@
-# 007 · Scaffold de API y Web y conexión a PostgreSQL
+# 003 · Scaffold de API y Web y conexión a PostgreSQL
 
 - Fecha: 2026-12-03 (UTC-6)
 - Autor: candidato
@@ -17,9 +17,13 @@ El puerto 3000 está ocupado por otro proyecto: prueba la API con PORT=3002 y no
 
 ## Resultado
 
-Pendiente. El prompt llegó con el marcador `<<ORM>>` sin rellenar y la decisión D0c
-(ORM) sigue Pendiente en `docs/decisiones.md`; el coordinador preguntó antes de despachar.
+El prompt llegó con el marcador `<<ORM>>` sin rellenar; el coordinador preguntó antes de despachar y el
+candidato eligió Prisma (D0c aprobada en `docs/decisiones.md`). Se despachó a Codex la spec del prompt 004,
+con correcciones en 005 y 006. Integrado en `dev` con merge commit `38e1a7d` (rama `chore-scaffold`, 12 commits).
+Verificado por el coordinador en el checkout principal: `pnpm install --frozen-lockfile`, `pnpm build` y
+`pnpm lint` en verde; `PORT=3002 node dist/main` + `curl -i localhost:3002/health` → `200 {"status":"ok","database":"up"}`;
+un único `pnpm-lock.yaml`.
 
 ## Revisión
 
-Pendiente.
+Modificado — el ORM lo completó el candidato (Prisma).

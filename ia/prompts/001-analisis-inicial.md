@@ -4,4 +4,4 @@ El candidato pidió analizar todo el paquete y revisar minuciosamente el PDF; ex
 
 Después pidió revisar las herramientas instaladas e instalar lo que faltara para la prueba.
 
-Este archivo resume las solicitudes; no pretende ser una transcripción literal. Resultado: `../../PLAN_Y_REGLAS.md`, `../../AGENTS.md`, `../../CLAUDE.md` y reporte de entorno.
+Este archivo resume las solicitudes; no pretende ser una transcripción literal. Resultado: `../planes/001-plan-y-reglas.md` (plan y reglas) y `../planes/002-entorno-verificado.md` (reporte de entorno).
