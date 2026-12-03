@@ -15,8 +15,13 @@ Verifica ejecutando la carga dos veces (mismos conteos, sin duplicados) y el --d
 
 ## Resultado
 
-Pendiente.
+D1, D7, D12 y D14 aprobadas en `docs/decisiones.md` (`b2f8510`), con la sección «Cómo se aplica D14 en la carga».
+HU-01 despachada a Codex (prompt 009) e integrada en `dev` con merge commit. Verificación del coordinador en el checkout
+principal: hash del CSV `7166e20c…fe49` igual antes y después; `--dry-run` sin cambios en conteos; dos cargas con
+0 creados y los mismos totales (108 productos, 5 categorías, 17 subcategorías, 2 usuarios, 120 registros staging);
+conciliación 108 + 1 + 1 + 10 = 120; sin UPC duplicados; Id 102 conserva `010433218194`; build, lint y 17 pruebas en verde.
+API levantada con `PORT=3002` (`/health` 200) y web en :3001 (200).
 
 ## Revisión
 
-Pendiente.
+Aceptado.

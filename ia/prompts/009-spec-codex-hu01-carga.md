@@ -65,8 +65,12 @@ Commits, dependencias añadidas y por qué, la salida completa de las tres corri
 
 ## Resultado
 
-Pendiente.
+Commits `ca62adf` (esquema y migración con CHECK de UPC), `375d148` (carga con staging, transacción y advisory lock,
+reporte idempotente) y `74ff432` (17 pruebas Jest). Dependencias: `csv-parse`, `bcryptjs`, `tsx`. Primera corrida
+real hecha por el worker sobre la base vacía: 108 promovidos, 1 duplicado, 1 conflicto, 10 rechazados.
 
 ## Revisión
 
-Pendiente.
+Aceptado tras revisión cruzada del coordinador. Observaciones menores, sin bloquear: los usuarios solo se
+aseguran en la primera corrida de cada archivo; con un archivo distinto, un UPC que ya existe en la base se informa
+como promovido aunque no se cree; `source_id` no se valida como entero antes de `Number()`.
