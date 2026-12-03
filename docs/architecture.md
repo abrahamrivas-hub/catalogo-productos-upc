@@ -56,8 +56,9 @@ Producto en JSON (camelCase, fechas UTC ISO 8601 sin milisegundos):
 - `GET /products` devuelve el arreglo completo, sin paginar, ordenado por `id`.
 - `POST` y `PATCH` reciben `upcCode`, `upcDescription`, `categoryCode`, `subCategoryCode`. Los tres códigos
   son obligatorios en ambos; `upcDescription` puede ir vacía. `POST` → 201, `PATCH` → 200, con el producto.
-- Campos extra se rechazan con 400, salvo `token` (D8). Fechas y `addedBy`/`modifiedBy` los asigna el
-  servidor con el usuario del token (D10).
+- Campos extra se rechazan con 400, salvo `token` (D8) y los de auditoría que envía el Front
+  (`dateAdded`, `addedBy`, `updatedDate`, `modifiedBy`, HU-02 #7): se aceptan, pero el servidor los ignora y
+  asigna fechas y usuario desde el token (D10).
 - `GET /categories` → `[{ "code": "BEB" }]`. `GET /categories/:categoryCode/subcategories` →
   `[{ "code": "BEB-ENE", "categoryCode": "BEB" }]`; categoría inexistente → 404.
 
