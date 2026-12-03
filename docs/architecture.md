@@ -13,7 +13,7 @@ data/productos.csv ──(pnpm db:load)──▶ PostgreSQL ◀── API NestJS
 
 - La carga es un comando CLI de la API (pendiente: CLI vs. endpoint `POST /load`).
 - El Front solo habla con la API, a través de `src/lib/api.ts`.
-- CORS: solo el origen del Front, `CORS_ORIGIN` (por defecto `http://localhost:3001`) (D13).
+- CORS: solo el origen del Front, `CORS_ORIGIN` (por defecto `http://localhost:3001`; admite varios separados por comas) (D13).
 
 ## Modelo
 
@@ -24,7 +24,7 @@ un Producto pertenece a una sola SubCategoría.
 | ------------------ | ------------------------------------------------------------------------------ |
 | `categories`       | `code` PK                                                                      |
 | `subcategories`    | `code` PK, `category_code` FK                                                  |
-| `products`         | `id` PK propio, `source_id` (Id del CSV, no único), `upc_code` char(12) UNIQUE con CHECK de 12 dígitos, `upc_description`, `subcategory_code` FK, `date_added`, `updated_date`, `added_by`, `modified_by` |
+| `products`         | `id` PK propio, `source_id` (Id del CSV, no único; nulo si el producto se crea por la API), `upc_code` char(12) UNIQUE con CHECK de 12 dígitos, `upc_description`, `subcategory_code` FK, `date_added`, `updated_date`, `added_by`, `modified_by` |
 | `users`            | `id`, `username` UNIQUE, `password_hash` bcrypt (D1), `role` (`admin`, `manager`) |
 | staging de carga   | `load_runs` + `load_records`: cada registro del CSV con estado y motivo (D14)          |
 
