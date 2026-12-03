@@ -7,3 +7,86 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+enum Role {
+  admin
+  manager
+
+  @@map("user_role")
+}
+
+enum LoadStatus {
+  promoted
+  duplicate
+  conflict
+  rejected
+
+  @@map("load_status")
+}
+
+model Category {
+  code          String        @id
+  subcategories Subcategory[]
+
+  @@map("categories")
+}
+
+model Subcategory {
+  code         String    @id
+  categoryCode String    @map("category_code")
+  category     Category  @relation(fields: [categoryCode], references: [code])
+  products     Product[]
+
+  @@map("subcategories")
+}
+
+model Product {
+  id              Int          @id @default(autoincrement())
+  sourceId        Int          @map("source_id")
+  upcCode         String       @unique @map("upc_code") @db.VarChar(12)
+  upcDescription  String       @map("upc_description")
+  subcategoryCode String       @map("subcategory_code")
+  subcategory     Subcategory  @relation(fields: [subcategoryCode], references: [code])
+  dateAdded       DateTime     @map("date_added") @db.Timestamptz(6)
+  updatedDate     DateTime     @map("updated_date") @db.Timestamptz(6)
+  addedBy         String       @map("added_by")
+  modifiedBy      String       @map("modified_by")
+  loadRecords     LoadRecord[]
+
+  @@map("products")
+}
+
+model User {
+  id           Int    @id @default(autoincrement())
+  username     String @unique
+  passwordHash String @map("password_hash")
+  role         Role
+
+  @@map("users")
+}
+
+model LoadRun {
+  fileHash String       @id @map("file_hash") @db.Char(64)
+  filePath String       @map("file_path")
+  loadedAt DateTime     @default(now()) @map("loaded_at") @db.Timestamptz(6)
+  counts   Json
+  records  LoadRecord[]
+
+  @@map("load_runs")
+}
+
+model LoadRecord {
+  fileHash         String     @map("file_hash") @db.Char(64)
+  recordNumber     Int        @map("record_number")
+  sourceId         String     @map("source_id")
+  rawText          String     @map("raw_text")
+  normalizedFields String[]   @map("normalized_fields")
+  status           LoadStatus
+  reasons          String[]
+  productId        Int?       @map("product_id")
+  product          Product?   @relation(fields: [productId], references: [id], onDelete: SetNull)
+  run              LoadRun    @relation(fields: [fileHash], references: [fileHash])
+
+  @@id([fileHash, recordNumber])
+  @@map("load_records")
+}
