@@ -29,6 +29,7 @@ El reparto de roles y el formato de registro están en `../docs/orquestacion.md`
 | 2026-12-03 | Codex → Claude | 006 | `"use client"` en `page.tsx` | Descartado | Convención web #9; se movió a una hoja cliente. Integrado en `dev` (`38e1a7d`) |
 | 2026-12-03 | Claude | 008 | D1, D7, D12, D14 y despacho de HU-01 | Aceptado | Aprobadas por el candidato |
 | 2026-12-03 | Claude → Codex | 009 | HU-01: esquema, staging y `pnpm db:load` | Aceptado | Revisión cruzada sin bloqueos; dos cargas idénticas y 120 filas conciliadas |
+| 2026-12-03 | Claude | 010 | D2-D6, D8-D11, D13 y HU-02/03/04 en paralelo | Aceptado | Aprobadas por el candidato; contrato HTTP cerrado antes de paralelizar |
 
 ## Reglas de la bitácora
 

@@ -13,7 +13,7 @@ data/productos.csv ──(pnpm db:load)──▶ PostgreSQL ◀── API NestJS
 
 - La carga es un comando CLI de la API (pendiente: CLI vs. endpoint `POST /load`).
 - El Front solo habla con la API, a través de `src/lib/api.ts`.
-- CORS: pendiente (el PDF pide cualquier origen).
+- CORS: solo el origen del Front, `CORS_ORIGIN` (por defecto `http://localhost:3001`) (D13).
 
 ## Modelo
 
@@ -39,7 +39,7 @@ El esquema se crea con migraciones de Prisma (`prisma migrate`, decisión D0c).
 | GET    | `/products/:id`                           | admin, manager |
 | POST   | `/products`                               | admin          |
 | PATCH  | `/products/:id`                           | admin          |
-| —      | eliminar (pendiente: `DELETE /products/:id` o `GET /products/:id/delete`) | admin |
+| DELETE | `/products/:id` → 204 (D9)                | admin          |
 | GET    | `/categories`                             | admin, manager |
 | GET    | `/categories/:categoryCode/subcategories` | admin, manager |
 | GET    | `/health`                                 | — (extra)      |
@@ -53,18 +53,33 @@ Producto en JSON (camelCase, fechas UTC ISO 8601 sin milisegundos):
   "addedBy": "dhernandez", "modifiedBy": "kmartinez" }
 ```
 
-Error (toda respuesta no 2xx):
+- `GET /products` devuelve el arreglo completo, sin paginar, ordenado por `id`.
+- `POST` y `PATCH` reciben `upcCode`, `upcDescription`, `categoryCode`, `subCategoryCode`. Los tres códigos
+  son obligatorios en ambos; `upcDescription` puede ir vacía. `POST` → 201, `PATCH` → 200, con el producto.
+- Campos extra se rechazan con 400, salvo `token` (D8). Fechas y `addedBy`/`modifiedBy` los asigna el
+  servidor con el usuario del token (D10).
+- `GET /categories` → `[{ "code": "BEB" }]`. `GET /categories/:categoryCode/subcategories` →
+  `[{ "code": "BEB-ENE", "categoryCode": "BEB" }]`; categoría inexistente → 404.
+
+Login (D4, D5): `GET /auth/login?username=&password=` → 200
+`{ "token": "<jwt>", "user": { "username": "admin@prueba.local", "role": "admin" } }`. Credenciales
+incorrectas → 401 con el mensaje único «Usuario o contraseña incorrectos.»; faltan parámetros → 400. El JWT
+es HS256, lo firma la API con `JWT_SECRET` (D2), expira según `JWT_EXPIRES_IN` (8h, D3) y lleva `sub`,
+`username` y `role`. El header `X-Jwt-Secret` se ignora.
+
+Token en las rutas protegidas: `Authorization: Bearer <jwt>`; en mutaciones también se acepta `token` en el
+body (D8).
+
+Error (toda respuesta no 2xx; `message` siempre es un arreglo de textos en español):
 
 ```json
 { "statusCode": 400, "error": "Bad Request", "message": ["upcCode es obligatorio"],
   "path": "/products", "timestamp": "2026-12-03T20:00:00Z" }
 ```
 
-Códigos: 400 validación, 401 sin token o token inválido, 403 rol sin permiso,
-404 no existe, 409 UPC duplicado.
-
-Pendientes de autenticación: uso de `X-Jwt-Secret`, expiración del token, token
-en body en mutaciones, mensaje de login fallido, detalle técnico en errores 500.
+Códigos: 400 validación o id mal formado, 401 sin token o token inválido/expirado, 403 rol sin permiso,
+404 no existe, 409 UPC duplicado (restricción UNIQUE, D11). Un 500 responde «Error interno del servidor.»
+y el detalle queda solo en los logs (D6). Las query strings no se registran en logs (D4).
 
 El contrato se cierra aquí **antes** de trabajar en paralelo. Cualquier cambio
 posterior se hace primero en este archivo, en un commit propio.
