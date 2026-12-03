@@ -53,6 +53,7 @@ model Product {
   modifiedBy      String       @map("modified_by")
   loadRecords     LoadRecord[]
 
+  @@index([subcategoryCode])
   @@map("products")
 }
 
