@@ -1,30 +1,62 @@
-# Running locally
+# Ejecutar localmente
 
-Requisitos: Node 22 LTS, pnpm 9+, Docker (Colima o Docker Desktop).
+Requisitos verificados: Node 22.23.3 y pnpm 9.15.0. La base PostgreSQL del
+proyecto ya estaba disponible en `localhost:5432`; en este worktree no se
+ejecutaron comandos para levantarla ni detenerla.
+
+Ejecutar desde la raíz del repositorio. La API y Prisma leen exclusivamente el
+`.env` raíz; las variables exportadas en el proceso tienen prioridad.
+
+## Instalar y comprobar
 
 ```bash
 pnpm install
-pnpm db:up                 # docker compose up -d --wait → servicio db (healthy)
-pnpm db:load               # migraciones + carga del CSV + usuarios de prueba
-pnpm dev:api               # http://localhost:3000
-pnpm dev:web               # http://localhost:3001
+pnpm db:generate
+pnpm build
+pnpm lint
 ```
 
-Si el puerto 3000 está ocupado por otro proyecto, no lo detengas desde un agente:
-`PORT=3002 pnpm dev:api` y ajusta `NEXT_PUBLIC_API_URL` en el Front.
+Resultados verificados: instalación sin errores, cliente Prisma 7.10.1 generado
+sin modelos, build correcto de API y Web y lint correcto en ambas aplicaciones.
+El esquema todavía no tiene modelos ni migraciones y no existe `db:load`.
 
-Comprobar la base:
+## API
 
 ```bash
-docker compose ps
-docker exec -it prueba-upc-db psql -U prueba -d productos_upc -c "select 1"
+PORT=3002 pnpm dev:api
 ```
 
-Si Docker no está corriendo: `colima start`. Nunca `docker compose down -v` sin
-que el candidato lo pida: borra los datos.
+Se usó 3002 porque 3000 pertenece a otro proyecto. Sin `PORT`, el valor por defecto
+es 3000. En otra terminal:
 
-Usuarios de prueba: `admin@prueba.local / Admin123!` (admin) y
-`manager@prueba.local / Manager123!` (manager).
+```bash
+curl -i http://localhost:3002/health
+```
 
-Este documento se completa con los comandos reales a medida que existan; el
-README del proyecto los repite para el evaluador.
+Respuesta obtenida:
+
+```text
+HTTP/1.1 200 OK
+{"status":"ok","database":"up"}
+```
+
+`GET /health` ejecuta `SELECT 1` mediante Prisma. Un fallo de consulta produce 503;
+esa rama se comprobó con una consulta simulada que rechaza, sin interrumpir la base.
+
+## Web
+
+```bash
+pnpm dev:web
+```
+
+En otra terminal:
+
+```bash
+curl -s -o /dev/null -w '%{http_code}' http://localhost:3001
+```
+
+Resultado obtenido: `200`. La página muestra «El catálogo está en construcción»;
+todavía no hace llamadas a la API ni implementa autenticación.
+
+Detener cada servidor propio con Ctrl+C en su terminal. Ambos servidores de esta
+verificación se detuvieron al terminar.
