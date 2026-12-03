@@ -32,7 +32,7 @@ integra código que el candidato no pueda explicar.
 | Capa           | Tecnología                                                   |
 | -------------- | ------------------------------------------------------------ |
 | API            | NestJS + TypeScript, REST, puerto 3000 (`PORT` configurable) |
-| ORM            | **Pendiente de decisión** (TypeORM o Prisma), uno solo       |
+| ORM            | **Prisma** (decisión D0c), uno solo                          |
 | Base de datos  | PostgreSQL 16 del `docker-compose.yml` entregado             |
 | Web            | Next.js (App Router) + React + TypeScript, puerto 3001       |
 | UI             | **Ant Design v6** (`antd`, `@ant-design/icons`, `@ant-design/nextjs-registry`) |

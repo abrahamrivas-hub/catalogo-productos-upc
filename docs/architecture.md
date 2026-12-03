@@ -28,7 +28,7 @@ un Producto pertenece a una sola SubCategoría.
 | `users`            | `id`, `username` UNIQUE, credencial (pendiente: hash o texto), `role` (`admin`, `manager`) |
 | staging de carga   | pendiente: registros del CSV con estado y motivo, para no perder filas          |
 
-El esquema se crea con migraciones del ORM (pendiente: TypeORM o Prisma).
+El esquema se crea con migraciones de Prisma (`prisma migrate`, decisión D0c).
 
 ## Contrato HTTP
 

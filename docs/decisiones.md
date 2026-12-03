@@ -8,7 +8,7 @@ página en su sección «Supuestos y decisiones».
 | --- | ---------------------------------------------- | ------------------------------------------------- | ------------------------------------------------------------ | ---------- |
 | D0a | Gestor de paquetes                             | npm o pnpm                                        | pnpm workspaces                                              | Aprobado   |
 | D0b | Librería de UI                                 | libre                                             | Ant Design v6                                                | Aprobado   |
-| D0c | ORM                                            | libre                                             | TypeORM o Prisma                                             | Pendiente  |
+| D0c | ORM                                            | libre                                             | Prisma                                                       | Aprobado 2026-12-03 |
 | D1  | Contraseñas                                    | legibles desde la base de datos                   | hash bcrypt; soporte resetea                                 | Pendiente  |
 | D2  | Secreto JWT                                    | el Front lo envía en `X-Jwt-Secret` y la API firma con él | la API firma solo con su secreto de servidor          | Pendiente  |
 | D3  | Expiración del token                           | no expira                                         | expiración configurable                                      | Pendiente  |

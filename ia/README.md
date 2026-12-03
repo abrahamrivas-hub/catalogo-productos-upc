@@ -26,6 +26,7 @@ El reparto de roles y el formato de registro están en `../docs/orquestacion.md`
 | 2026-12-03 | Claude | 003 | Nombre `catalogo-productos-upc` | Aceptado | Descriptivo, sin nombre de la empresa |
 | 2026-12-03 | Claude | 004 | Comandos de scaffold con npm y Tailwind | Modificado | El candidato eligió pnpm y Ant Design v6 |
 | 2026-12-03 | Claude | 006 | AGENTS.md índice + docs/ + registro de prompts | Pendiente de revisión | — |
+| 2026-12-03 | Claude | 007 | ORM: TypeORM o Prisma | Prisma (D0c aprobada) | Elegido por el candidato al despachar el scaffold |
 
 ## Reglas de la bitácora
 
