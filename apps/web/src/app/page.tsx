@@ -1,11 +1,10 @@
-import { Result } from "antd";
-import Title from "antd/es/typography/Title";
+import { Result, Typography } from "antd";
 
 export default function Home() {
   return (
     <main>
       <Result
-        title={<Title level={1}>Catálogo de Productos UPC</Title>}
+        title={<Typography.Title level={1}>Catálogo de Productos UPC</Typography.Title>}
         subTitle="El catálogo está en construcción."
       />
     </main>
