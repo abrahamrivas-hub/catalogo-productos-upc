@@ -5,6 +5,7 @@ out/
 coverage/
 apps/api/src/generated/
 *.log
+*.tsbuildinfo
 .DS_Store
 package-lock.json
 yarn.lock
