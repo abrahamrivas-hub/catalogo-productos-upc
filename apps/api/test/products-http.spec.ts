@@ -158,16 +158,34 @@ describe('Productos HTTP con AppModule real', () => {
     expect(updatedDate.getTime()).toBeLessThanOrEqual(finishedAt);
   });
 
-  // Comprueba campos ajenos al DTO: devuelve 400 con el nombre del campo rechazado.
-  it('admin POST con campo desconocido devuelve 400', async () => {
+  // Comprueba campos ajenos al DTO, incluida la auditoría con los nombres del PDF: se descartan y no llegan a Prisma.
+  it('admin POST con campos desconocidos los descarta', async () => {
     const response = await request(context.server)
       .post('/products')
       .auth(context.adminToken, { type: 'bearer' })
-      .send({ ...productInput, unknownField: 'extra' });
+      .send({
+        ...productInput,
+        unknownField: 'extra',
+        DateAdded: '2000-01-01T00:00:00Z',
+        AddedBy: 'falso',
+      });
+    expect(response.status).toBe(201);
+    const data = context.prisma.product.create.mock.calls[0][0].data;
+    expect(data).not.toHaveProperty('unknownField');
+    expect(data).not.toHaveProperty('DateAdded');
+    expect(data.addedBy).not.toBe('falso');
+  });
+
+  // Comprueba upcCode ausente: el mensaje dice que es obligatorio.
+  it('admin POST sin upcCode indica que es obligatorio', async () => {
+    const { upcCode: _omitted, ...withoutUpc } = productInput;
+    const response = await request(context.server)
+      .post('/products')
+      .auth(context.adminToken, { type: 'bearer' })
+      .send(withoutUpc);
     expect(expectHttpError(response, 400, '/products', 'Bad Request')).toEqual([
-      'unknownField no está permitido',
+      'upcCode es obligatorio',
     ]);
-    expect(context.prisma.product.create).not.toHaveBeenCalled();
   });
 
   // Comprueba P2002 real de Prisma al crear o editar: devuelve 409 por UPC duplicado.

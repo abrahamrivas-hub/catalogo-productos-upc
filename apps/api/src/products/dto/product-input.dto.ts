@@ -9,8 +9,8 @@ const trimUpper = ({ value }: { value: unknown }) =>
 /** Cuerpo de `POST` y `PATCH /products`: ambos exigen los tres códigos. */
 export class ProductInputDto {
   @Transform(trim)
-  @IsNotEmpty({ message: 'upcCode es obligatorio' })
   @Matches(/^\d{12}$/, { message: 'upcCode debe tener exactamente 12 dígitos' })
+  @IsNotEmpty({ message: 'upcCode es obligatorio' })
   upcCode: string;
 
   @Transform(trim)

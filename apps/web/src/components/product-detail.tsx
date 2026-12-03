@@ -3,14 +3,15 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
-import { Alert, Button, Descriptions, Result, Space, Spin, Typography } from "antd";
-import { EditOutlined } from "@ant-design/icons";
+import { Alert, Button, Card, Descriptions, Result, Space, Spin, Tag, Typography, theme } from "antd";
+import { ArrowLeftOutlined, EditOutlined } from "@ant-design/icons";
 import { ApiError, getProduct } from "@/lib/api";
 import { formatDate } from "@/lib/format";
 import { useSession } from "./authenticated-shell";
 import { DeleteProductButton } from "./delete-product-button";
 
 export function ProductDetail({ id }: { id: string }) {
+  const { token } = theme.useToken();
   const router = useRouter();
   const isAdmin = useSession().user.role === "admin";
   const product = useQuery({ queryKey: ["products", id], queryFn: () => getProduct(id), retry: false });
@@ -24,23 +25,26 @@ export function ProductDetail({ id }: { id: string }) {
   const data = product.data;
   return (
     <Space orientation="vertical" size="middle" style={{ width: "100%" }}>
-      <Link href="/products">Volver al listado</Link>
-      <Typography.Title level={1}>Detalle del producto</Typography.Title>
-      <Space wrap>
-        {isAdmin && <Button icon={<EditOutlined />} onClick={() => router.push(`/products/${data.id}/edit`)}>Editar</Button>}
-        <DeleteProductButton id={data.id} onDeleted={() => router.replace("/products")} />
-      </Space>
-      <Descriptions bordered column={{ xs: 1, sm: 2 }} items={[
-        { key: "id", label: "ID", children: data.id },
-        { key: "upcCode", label: "UpcCode", children: data.upcCode },
-        { key: "upcDescription", label: "UpcDescription", children: data.upcDescription || "—" },
-        { key: "categoryCode", label: "Categoría", children: data.categoryCode },
-        { key: "subCategoryCode", label: "SubCategoría", children: data.subCategoryCode },
-        { key: "dateAdded", label: "Fecha de alta", children: formatDate(data.dateAdded) },
-        { key: "updatedDate", label: "Fecha de modificación", children: formatDate(data.updatedDate) },
-        { key: "addedBy", label: "Agregado por", children: data.addedBy || "—" },
-        { key: "modifiedBy", label: "Modificado por", children: data.modifiedBy || "—" },
-      ]} />
+      <Link href="/products"><ArrowLeftOutlined /> Volver al listado</Link>
+      <Card
+        title={<Typography.Title level={1} style={{ margin: 0, fontSize: token.fontSizeHeading3 }}>Detalle del producto</Typography.Title>}
+        extra={<Space wrap>
+          {isAdmin && <Button icon={<EditOutlined />} onClick={() => router.push(`/products/${data.id}/edit`)}>Editar</Button>}
+          <DeleteProductButton id={data.id} onDeleted={() => router.replace("/products")} />
+        </Space>}
+      >
+        <Descriptions bordered column={{ xs: 1, sm: 2 }} items={[
+          { key: "id", label: "ID", children: data.id },
+          { key: "upcCode", label: "UpcCode", children: <Typography.Text code copyable>{data.upcCode}</Typography.Text> },
+          { key: "upcDescription", label: "UpcDescription", children: data.upcDescription || "—" },
+          { key: "categoryCode", label: "Categoría", children: <Tag color="blue">{data.categoryCode}</Tag> },
+          { key: "subCategoryCode", label: "SubCategoría", children: <Tag>{data.subCategoryCode}</Tag> },
+          { key: "dateAdded", label: "Fecha de alta", children: formatDate(data.dateAdded) },
+          { key: "updatedDate", label: "Fecha de modificación", children: formatDate(data.updatedDate) },
+          { key: "addedBy", label: "Agregado por", children: data.addedBy || "—" },
+          { key: "modifiedBy", label: "Modificado por", children: data.modifiedBy || "—" },
+        ]} />
+      </Card>
     </Space>
   );
 }

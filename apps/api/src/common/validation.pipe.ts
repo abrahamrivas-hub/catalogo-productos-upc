@@ -13,11 +13,10 @@ function messages(errors: ValidationError[]): string[] {
   });
 }
 
-/** ValidationPipe global: lista blanca estricta y un mensaje en español por campo. */
+/** ValidationPipe global: descarta campos fuera del DTO y devuelve un mensaje en español por campo. */
 export function createValidationPipe() {
   return new ValidationPipe({
     whitelist: true,
-    forbidNonWhitelisted: true,
     transform: true,
     stopAtFirstError: true,
     exceptionFactory: (errors) =>

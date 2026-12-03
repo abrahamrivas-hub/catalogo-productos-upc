@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Alert, Button, Card, Flex, Form, Input, Typography, theme } from "antd";
+import { Alert, Avatar, Button, Card, Flex, Form, Input, Typography, theme } from "antd";
+import { BarcodeOutlined, LockOutlined, UserOutlined } from "@ant-design/icons";
 import { login } from "@/lib/api";
 import { getSession, saveSession } from "@/lib/session";
 
@@ -33,19 +34,22 @@ export function LoginForm() {
   }
 
   return (
-    <Flex component="main" justify="center" style={{ padding: token.paddingLG }}>
-      <Card style={{ width: "100%", maxWidth: token.screenXS }}>
-        <Typography.Title level={1}>Catálogo de Productos UPC</Typography.Title>
-        <Typography.Title level={2}>Iniciar sesión</Typography.Title>
-        {error && <Alert type="error" title={error} showIcon role="alert" />}
+    <Flex component="main" justify="center" align="center" style={{ minHeight: "100vh", padding: token.paddingLG, background: token.colorBgLayout }}>
+      <Card style={{ width: "100%", maxWidth: token.screenXS, boxShadow: token.boxShadow }}>
+        <Flex vertical align="center" gap="small" style={{ marginBottom: token.marginLG }}>
+          <Avatar shape="square" size={token.controlHeightLG * 1.5} icon={<BarcodeOutlined />} style={{ background: token.colorPrimary }} />
+          <Typography.Title level={1} style={{ margin: 0, fontSize: token.fontSizeHeading3, textAlign: "center" }}>Catálogo de Productos UPC</Typography.Title>
+          <Typography.Text type="secondary">Inicia sesión para continuar</Typography.Text>
+        </Flex>
+        {error && <Alert type="error" title={error} showIcon role="alert" style={{ marginBottom: token.marginMD }} />}
         <Form<LoginValues> name="login" layout="vertical" onFinish={handleSubmit}>
           <Form.Item name="username" label="Usuario" rules={[{ required: true, message: "Ingresa tu usuario." }]}>
-            <Input autoComplete="username" autoCapitalize="none" autoCorrect="off" spellCheck={false} required />
+            <Input prefix={<UserOutlined />} placeholder="admin@prueba.local" autoComplete="username" autoCapitalize="none" autoCorrect="off" spellCheck={false} required />
           </Form.Item>
           <Form.Item name="password" label="Contraseña" rules={[{ required: true, message: "Ingresa tu contraseña." }]}>
-            <Input.Password autoComplete="current-password" required />
+            <Input.Password prefix={<LockOutlined />} autoComplete="current-password" required />
           </Form.Item>
-          <Button type="primary" htmlType="submit" loading={submitting} block>Iniciar sesión</Button>
+          <Button type="primary" htmlType="submit" size="large" loading={submitting} block>Iniciar sesión</Button>
         </Form>
       </Card>
     </Flex>
