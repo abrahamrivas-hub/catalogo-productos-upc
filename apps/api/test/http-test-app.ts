@@ -6,7 +6,12 @@ import type { Response } from 'supertest';
 import { AppModule } from '../src/app.module';
 import { configureApp } from '../src/app.setup';
 import { PrismaService } from '../src/database/prisma.service';
-import type { Category, Prisma, Subcategory, User } from '../src/generated/prisma/client';
+import type {
+  Category,
+  Prisma,
+  Subcategory,
+  User,
+} from '../src/generated/prisma/client';
 import type { ProductWithSubcategory } from '../src/products/product.response';
 
 export const productInput = {
@@ -35,17 +40,38 @@ export function createPrismaMock() {
       findUnique: jest.fn<Promise<User | null>, [Prisma.UserFindUniqueArgs]>(),
     },
     product: {
-      findMany: jest.fn<Promise<ProductWithSubcategory[]>, [Prisma.ProductFindManyArgs]>(),
-      findUnique: jest.fn<Promise<ProductWithSubcategory | null>, [Prisma.ProductFindUniqueArgs]>(),
-      create: jest.fn<Promise<ProductWithSubcategory>, [Prisma.ProductCreateArgs]>(),
-      update: jest.fn<Promise<ProductWithSubcategory>, [Prisma.ProductUpdateArgs]>(),
-      delete: jest.fn<Promise<ProductWithSubcategory>, [Prisma.ProductDeleteArgs]>(),
+      findMany: jest.fn<
+        Promise<ProductWithSubcategory[]>,
+        [Prisma.ProductFindManyArgs]
+      >(),
+      findUnique: jest.fn<
+        Promise<ProductWithSubcategory | null>,
+        [Prisma.ProductFindUniqueArgs]
+      >(),
+      create: jest.fn<
+        Promise<ProductWithSubcategory>,
+        [Prisma.ProductCreateArgs]
+      >(),
+      update: jest.fn<
+        Promise<ProductWithSubcategory>,
+        [Prisma.ProductUpdateArgs]
+      >(),
+      delete: jest.fn<
+        Promise<ProductWithSubcategory>,
+        [Prisma.ProductDeleteArgs]
+      >(),
     },
     category: {
-      findUnique: jest.fn<Promise<Category | null>, [Prisma.CategoryFindUniqueArgs]>(),
+      findUnique: jest.fn<
+        Promise<Category | null>,
+        [Prisma.CategoryFindUniqueArgs]
+      >(),
     },
     subcategory: {
-      findUnique: jest.fn<Promise<Subcategory | null>, [Prisma.SubcategoryFindUniqueArgs]>(),
+      findUnique: jest.fn<
+        Promise<Subcategory | null>,
+        [Prisma.SubcategoryFindUniqueArgs]
+      >(),
     },
     $connect: jest.fn<Promise<void>, []>().mockResolvedValue(undefined),
     $disconnect: jest.fn<Promise<void>, []>().mockResolvedValue(undefined),
@@ -100,14 +126,27 @@ export function useHttpTestApp() {
 
   return {
     prisma,
-    get server() { return app.getHttpServer(); },
-    get jwt() { return jwt; },
-    get adminToken() { return adminToken; },
-    get managerToken() { return managerToken; },
+    get server() {
+      return app.getHttpServer();
+    },
+    get jwt() {
+      return jwt;
+    },
+    get adminToken() {
+      return adminToken;
+    },
+    get managerToken() {
+      return managerToken;
+    },
   };
 }
 
-export function expectHttpError(response: Response, statusCode: number, path: string, error: string): string[] {
+export function expectHttpError(
+  response: Response,
+  statusCode: number,
+  path: string,
+  error: string,
+): string[] {
   const body: unknown = response.body;
   expect(response.status).toBe(statusCode);
   expect(body).toEqual({
@@ -117,7 +156,12 @@ export function expectHttpError(response: Response, statusCode: number, path: st
     path,
     timestamp: expect.stringMatching(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/),
   });
-  if (typeof body !== 'object' || body === null || !('message' in body) || !Array.isArray(body.message)) {
+  if (
+    typeof body !== 'object' ||
+    body === null ||
+    !('message' in body) ||
+    !Array.isArray(body.message)
+  ) {
     throw new Error('El error HTTP debe incluir message como arreglo');
   }
   const messages: unknown[] = body.message;
