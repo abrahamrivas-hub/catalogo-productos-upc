@@ -10,6 +10,7 @@
     "dev:web": "pnpm --filter web dev",
     "build": "pnpm -r build",
     "lint": "pnpm -r lint",
-    "db:load": "pnpm --filter api db:load"
+    "db:load": "pnpm --filter api db:load",
+    "test": "pnpm --filter api test"
   }
 }
