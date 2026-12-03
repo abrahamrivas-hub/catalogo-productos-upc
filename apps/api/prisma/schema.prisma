@@ -42,7 +42,7 @@ model Subcategory {
 
 model Product {
   id              Int          @id @default(autoincrement())
-  sourceId        Int          @map("source_id")
+  sourceId        Int?         @map("source_id")
   upcCode         String       @unique @map("upc_code") @db.VarChar(12)
   upcDescription  String       @map("upc_description")
   subcategoryCode String       @map("subcategory_code")
