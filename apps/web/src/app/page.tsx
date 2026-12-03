@@ -1,12 +1,9 @@
-import { Result, Typography } from "antd";
+import { UnderConstruction } from "@/components/under-construction";
 
 export default function Home() {
   return (
     <main>
-      <Result
-        title={<Typography.Title level={1}>Catálogo de Productos UPC</Typography.Title>}
-        subTitle="El catálogo está en construcción."
-      />
+      <UnderConstruction />
     </main>
   );
 }
