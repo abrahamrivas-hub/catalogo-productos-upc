@@ -19,8 +19,14 @@ Reporte con worker_done: lista de hallazgos ordenada por gravedad (bloqueante, i
 
 ## Resultado
 
-Pendiente.
+Sin bloqueantes. Un hallazgo importante: el filtro devolvía el mensaje de un `HttpException` 5xx sin
+registrarlo (incumple D6). Menores: textos en inglés del framework (ruta inexistente, JSON inválido,
+`token` no textual), `body.token` aceptado también en GET, y rótulos `-- CreateIndex` en las migraciones.
+Evidencia del revisor: build, lint y test en verde; matriz HTTP con admin y manager; SQL del índice y de
+`source_id` nulo.
 
 ## Revisión
 
-Pendiente.
+Aceptado. Corregidos por el coordinador en dos commits `fix(api)` y `fix(auth)`, verificados con curl. No se
+cambiaron los rótulos de las migraciones: los genera Prisma, ya están aplicadas y editarlas cambia su checksum.
+Nota: las 17 pruebas Jest cubren solo el parser; las de auth y productos quedan para HU-E1.

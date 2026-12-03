@@ -20,3 +20,7 @@ Pendiente.
 ## Revisión
 
 Pendiente.
+
+## Seguimiento (msg_3526207d52c4)
+
+Codex avisó que la API en 3002 dejó de escuchar. Causa: un `pnpm build` en el checkout principal borró `apps/api/dist` con el modo watch corriendo. Se reinició la API y se avisó al revisor (prompt 013) que no compile en ese checkout. Respuesta: «La API en http://localhost:3002 ya responde de nuevo (health 200, login 200), con CORS para 3001 y 3011. Se cayó porque un pnpm build en el checkout principal borró dist mientras corría en modo watch. Continúa con el recorrido admin/manager y los borrados de productos temporales, y si vuelve a caerse repórtalo en lugar de esperar.»
