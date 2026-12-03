@@ -1,0 +1,36 @@
+"use client";
+
+import Link from "next/link";
+import { useQuery } from "@tanstack/react-query";
+import { Alert, Button, Descriptions, Result, Space, Spin, Typography } from "antd";
+import { ApiError, getProduct } from "@/lib/api";
+import { formatDate } from "@/lib/format";
+
+export function ProductDetail({ id }: { id: string }) {
+  const product = useQuery({ queryKey: ["products", id], queryFn: () => getProduct(id), retry: false });
+  if (product.isPending) return <Spin tip="Cargando producto…"><div aria-label="Cargando producto" /></Spin>;
+  if (product.isError) {
+    if (product.error instanceof ApiError && product.error.statusCode === 404) {
+      return <Result status="404" title="Producto no encontrado" extra={<Link href="/products">Volver al listado</Link>} />;
+    }
+    return <Space orientation="vertical"><Link href="/products">Volver al listado</Link><Alert type="error" showIcon title="No se pudo cargar el producto" description={product.error.message} action={<Button onClick={() => void product.refetch()}>Reintentar</Button>} /></Space>;
+  }
+  const data = product.data;
+  return (
+    <Space orientation="vertical" size="middle" style={{ width: "100%" }}>
+      <Link href="/products">Volver al listado</Link>
+      <Typography.Title level={1}>Detalle del producto</Typography.Title>
+      <Descriptions bordered column={{ xs: 1, sm: 2 }} items={[
+        { key: "id", label: "ID", children: data.id },
+        { key: "upcCode", label: "UpcCode", children: data.upcCode },
+        { key: "upcDescription", label: "UpcDescription", children: data.upcDescription || "—" },
+        { key: "categoryCode", label: "Categoría", children: data.categoryCode },
+        { key: "subCategoryCode", label: "SubCategoría", children: data.subCategoryCode },
+        { key: "dateAdded", label: "Fecha de alta", children: formatDate(data.dateAdded) },
+        { key: "updatedDate", label: "Fecha de modificación", children: formatDate(data.updatedDate) },
+        { key: "addedBy", label: "Agregado por", children: data.addedBy || "—" },
+        { key: "modifiedBy", label: "Modificado por", children: data.modifiedBy || "—" },
+      ]} />
+    </Space>
+  );
+}
