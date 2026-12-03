@@ -94,20 +94,69 @@ describe('Productos HTTP con AppModule real', () => {
     expect(context.prisma.product.create).not.toHaveBeenCalled();
   });
 
-  // Comprueba addedBy extra: se espera 400; el DTO actual lo acepta y este caso registra el bug.
-  it.failing(
-    'admin POST con addedBy extra debe devolver 400 (bug: el DTO lo acepta)',
-    async () => {
-      const response = await request(context.server)
-        .post('/products')
-        .auth(context.adminToken, { type: 'bearer' })
-        .send({ ...productInput, addedBy: 'intruso' });
-      expect(
-        expectHttpError(response, 400, '/products', 'Bad Request'),
-      ).toEqual(['addedBy no está permitido']);
-      expect(context.prisma.product.create).not.toHaveBeenCalled();
-    },
-  );
+  // Comprueba auditoría enviada al crear: devuelve 201 y persiste usuario del token y fechas del servidor.
+  it('admin POST ignora auditoría del cliente y asigna la del servidor', async () => {
+    const clientDate = '2000-01-01T00:00:00Z';
+    const startedAt = Date.now();
+    await request(context.server)
+      .post('/products')
+      .auth(context.adminToken, { type: 'bearer' })
+      .send({
+        ...productInput,
+        addedBy: 'intruso',
+        modifiedBy: 'intruso',
+        dateAdded: clientDate,
+        updatedDate: clientDate,
+      })
+      .expect(201);
+    const finishedAt = Date.now();
+    expect(context.prisma.product.create).toHaveBeenCalledTimes(1);
+    const { data } = context.prisma.product.create.mock.calls[0][0];
+    expect(data).toEqual({
+      upcCode: productInput.upcCode,
+      upcDescription: productInput.upcDescription,
+      subcategoryCode: productInput.subCategoryCode,
+      addedBy: 'administrador',
+      modifiedBy: 'administrador',
+      dateAdded: expect.any(Date),
+      updatedDate: expect.any(Date),
+    });
+    for (const date of [data.dateAdded, data.updatedDate]) {
+      if (!(date instanceof Date))
+        throw new Error('Se esperaba fecha del servidor');
+      expect(date.getTime()).toBeGreaterThanOrEqual(startedAt);
+      expect(date.getTime()).toBeLessThanOrEqual(finishedAt);
+      expect(date.toISOString()).not.toBe(new Date(clientDate).toISOString());
+    }
+  });
+
+  // Comprueba auditoría enviada al editar: devuelve 200 y persiste modifiedBy del token y fecha del servidor.
+  it('admin PATCH ignora modifiedBy del cliente y asigna el del token', async () => {
+    const startedAt = Date.now();
+    await request(context.server)
+      .patch('/products/1')
+      .auth(context.adminToken, { type: 'bearer' })
+      .send({ ...productInput, modifiedBy: 'intruso' })
+      .expect(200);
+    const finishedAt = Date.now();
+    expect(context.prisma.product.update).toHaveBeenCalledTimes(1);
+    expect(context.prisma.product.update).toHaveBeenCalledWith({
+      where: { id: 1 },
+      data: {
+        upcCode: productInput.upcCode,
+        upcDescription: productInput.upcDescription,
+        subcategoryCode: productInput.subCategoryCode,
+        modifiedBy: 'administrador',
+        updatedDate: expect.any(Date),
+      },
+      include: { subcategory: true },
+    });
+    const { updatedDate } = context.prisma.product.update.mock.calls[0][0].data;
+    if (!(updatedDate instanceof Date))
+      throw new Error('Se esperaba fecha del servidor');
+    expect(updatedDate.getTime()).toBeGreaterThanOrEqual(startedAt);
+    expect(updatedDate.getTime()).toBeLessThanOrEqual(finishedAt);
+  });
 
   // Comprueba campos ajenos al DTO: devuelve 400 con el nombre del campo rechazado.
   it('admin POST con campo desconocido devuelve 400', async () => {
