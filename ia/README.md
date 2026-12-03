@@ -27,6 +27,7 @@ El reparto de roles y el formato de registro están en `../docs/orquestacion.md`
 | 2026-12-03 | Claude → Codex | 004 | Spec de scaffold para Codex | Modificado | Entregado y verificado; la revisión encontró un import interno de antd y README sobrantes |
 | 2026-12-03 | Claude → Codex | 005 | Correcciones de revisión | Modificado | El import público rompió el build en un Server Component |
 | 2026-12-03 | Codex → Claude | 006 | `"use client"` en `page.tsx` | Descartado | Convención web #9; se movió a una hoja cliente. Integrado en `dev` (`38e1a7d`) |
+| 2026-12-03 | Claude | 008 | D1, D7, D12, D14 y despacho de HU-01 | Aceptado | Aprobadas por el candidato |
 
 ## Reglas de la bitácora
 
