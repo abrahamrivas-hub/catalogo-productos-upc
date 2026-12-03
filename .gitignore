@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.next/
+out/
+coverage/
+*.log
+.DS_Store
+package-lock.json
+yarn.lock
+PruebaTecnica_Productos_UPC.pdf
