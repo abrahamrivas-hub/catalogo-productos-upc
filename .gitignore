@@ -10,3 +10,7 @@ apps/api/src/generated/
 package-lock.json
 yarn.lock
 PruebaTecnica_Productos_UPC.pdf
+
+# Documentación que generan los CLIs; la del repositorio es AGENTS.md raíz y docs/
+apps/*/AGENTS.md
+apps/*/CLAUDE.md
