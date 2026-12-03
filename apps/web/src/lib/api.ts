@@ -67,6 +67,39 @@ export function getProduct(id: string): Promise<Product> {
   return request<Product>(`/products/${encodeURIComponent(id)}`);
 }
 
+export type Category = { code: string };
+export type Subcategory = { code: string; categoryCode: string };
+
+export type ProductInput = Pick<
+  Product,
+  "upcCode" | "upcDescription" | "categoryCode" | "subCategoryCode" | "dateAdded" | "addedBy" | "updatedDate" | "modifiedBy"
+>;
+
+/** Envía una mutación con el token de la sesión en el body (campo `token`), además del header Bearer. */
+function mutate<T>(path: string, method: "POST" | "PATCH" | "DELETE", body: object = {}): Promise<T> {
+  return request<T>(path, {
+    method,
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ ...body, token: getSession()?.token }),
+  });
+}
+
+export function createProduct(input: ProductInput): Promise<Product> {
+  return mutate<Product>("/products", "POST", input);
+}
+
+export function updateProduct(id: number, input: ProductInput): Promise<Product> {
+  return mutate<Product>(`/products/${id}`, "PATCH", input);
+}
+
 export function deleteProduct(id: number): Promise<void> {
-  return request<void>(`/products/${id}`, { method: "DELETE" });
+  return mutate<void>(`/products/${id}`, "DELETE");
+}
+
+export function getCategories(): Promise<Category[]> {
+  return request<Category[]>("/categories");
+}
+
+export function getSubcategories(categoryCode: string): Promise<Subcategory[]> {
+  return request<Subcategory[]>(`/categories/${encodeURIComponent(categoryCode)}/subcategories`);
 }

@@ -31,4 +31,21 @@ export class ProductInputDto {
   @IsOptional()
   @IsString({ message: 'token debe ser texto' })
   token?: string;
+
+  /** Auditoría que envía el Front (HU-02 #7); se acepta, pero el servidor asigna la definitiva (D10). */
+  @IsOptional()
+  @IsString({ message: 'dateAdded debe ser texto' })
+  dateAdded?: string;
+
+  @IsOptional()
+  @IsString({ message: 'addedBy debe ser texto' })
+  addedBy?: string;
+
+  @IsOptional()
+  @IsString({ message: 'updatedDate debe ser texto' })
+  updatedDate?: string;
+
+  @IsOptional()
+  @IsString({ message: 'modifiedBy debe ser texto' })
+  modifiedBy?: string;
 }

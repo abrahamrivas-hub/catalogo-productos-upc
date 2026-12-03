@@ -4,12 +4,15 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 import { Alert, Button, Descriptions, Result, Space, Spin, Typography } from "antd";
+import { EditOutlined } from "@ant-design/icons";
 import { ApiError, getProduct } from "@/lib/api";
 import { formatDate } from "@/lib/format";
+import { useSession } from "./authenticated-shell";
 import { DeleteProductButton } from "./delete-product-button";
 
 export function ProductDetail({ id }: { id: string }) {
   const router = useRouter();
+  const isAdmin = useSession().user.role === "admin";
   const product = useQuery({ queryKey: ["products", id], queryFn: () => getProduct(id), retry: false });
   if (product.isPending) return <Spin description="Cargando producto…"><div aria-label="Cargando producto" /></Spin>;
   if (product.isError) {
@@ -23,7 +26,10 @@ export function ProductDetail({ id }: { id: string }) {
     <Space orientation="vertical" size="middle" style={{ width: "100%" }}>
       <Link href="/products">Volver al listado</Link>
       <Typography.Title level={1}>Detalle del producto</Typography.Title>
-      <DeleteProductButton id={data.id} onDeleted={() => router.replace("/products")} />
+      <Space wrap>
+        {isAdmin && <Button icon={<EditOutlined />} onClick={() => router.push(`/products/${data.id}/edit`)}>Editar</Button>}
+        <DeleteProductButton id={data.id} onDeleted={() => router.replace("/products")} />
+      </Space>
       <Descriptions bordered column={{ xs: 1, sm: 2 }} items={[
         { key: "id", label: "ID", children: data.id },
         { key: "upcCode", label: "UpcCode", children: data.upcCode },
