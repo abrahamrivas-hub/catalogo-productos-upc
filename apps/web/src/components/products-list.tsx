@@ -5,6 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Alert, Button, Space, Table, Typography, type TableColumnsType } from "antd";
 import { getProducts, type Product } from "@/lib/api";
 import { formatDate } from "@/lib/format";
+import { DeleteProductButton } from "./delete-product-button";
 
 export function ProductsList() {
   const products = useQuery({ queryKey: ["products"], queryFn: getProducts, retry: false });
@@ -17,7 +18,7 @@ export function ProductsList() {
     { title: "Fecha de modificación", dataIndex: "updatedDate", render: formatDate },
     {
       title: "Acciones", key: "actions",
-      render: (_, product) => <Link href={`/products/${product.id}`}>Ver detalle</Link>,
+      render: (_, product) => <Space wrap><Link href={`/products/${product.id}`}>Ver detalle</Link><DeleteProductButton id={product.id} /></Space>,
     },
   ];
 
