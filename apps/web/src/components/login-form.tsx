@@ -23,7 +23,7 @@ export function LoginForm() {
     setError(undefined);
     try {
       const session = await login(values.username, values.password);
-      saveSession(session);
+      saveSession(session.token);
       router.replace("/products");
     } catch (error) {
       setError(error instanceof Error ? error.message : "No se pudo iniciar sesión.");

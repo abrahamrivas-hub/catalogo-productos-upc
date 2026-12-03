@@ -1,4 +1,4 @@
-import { getSession, logout, type Session } from "./session";
+import { getSession, logout, sessionFromToken, type Session } from "./session";
 
 export type Product = {
   id: number;
@@ -51,9 +51,12 @@ async function request<T>(path: string, options: RequestInit = {}, authenticated
   return response.json() as Promise<T>;
 }
 
-export function login(username: string, password: string): Promise<Session> {
+export async function login(username: string, password: string): Promise<Session> {
   const query = new URLSearchParams({ username, password });
-  return request<Session>(`/auth/login?${query}`, {}, false);
+  const { accessToken } = await request<{ accessToken: string }>(`/auth/login?${query}`, {}, false);
+  const session = sessionFromToken(accessToken);
+  if (!session) throw new ApiError(0, ["El servidor devolvió un token inválido."]);
+  return session;
 }
 
 export function getProducts(): Promise<Product[]> {

@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { Button, Flex, Layout, Spin, Tag, Typography, theme } from "antd";
 import { LogoutOutlined } from "@ant-design/icons";
 import { useQueryClient } from "@tanstack/react-query";
-import { getSession, logout, type Session } from "@/lib/session";
+import { getSession, logout, TOKEN_KEY, type Session } from "@/lib/session";
 
 const SessionContext = createContext<Session | null>(null);
 
@@ -29,7 +29,7 @@ export function AuthenticatedShell({ children }: { children: ReactNode }) {
     }
     void restoreSession();
     function handleStorage(event: StorageEvent) {
-      if (event.key === "token" || event.key === "user" || event.key === null) {
+      if (event.key === TOKEN_KEY || event.key === null) {
         queryClient.clear();
         router.refresh();
         void restoreSession();
@@ -39,7 +39,7 @@ export function AuthenticatedShell({ children }: { children: ReactNode }) {
     return () => window.removeEventListener("storage", handleStorage);
   }, [router, queryClient]);
 
-  if (!session) return <Spin tip="Cargando sesión…"><div aria-label="Cargando sesión" /></Spin>;
+  if (!session) return <Spin description="Cargando sesión…"><div aria-label="Cargando sesión" /></Spin>;
 
   return (
     <SessionContext.Provider value={session}>

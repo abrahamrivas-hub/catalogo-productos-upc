@@ -23,9 +23,6 @@ export class AuthService {
       username: user.username,
       role: user.role,
     };
-    return {
-      token: await this.jwt.signAsync(payload),
-      user: { username: user.username, role: user.role },
-    };
+    return { accessToken: await this.jwt.signAsync(payload) };
   }
 }

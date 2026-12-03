@@ -11,7 +11,7 @@ import { DeleteProductButton } from "./delete-product-button";
 export function ProductDetail({ id }: { id: string }) {
   const router = useRouter();
   const product = useQuery({ queryKey: ["products", id], queryFn: () => getProduct(id), retry: false });
-  if (product.isPending) return <Spin tip="Cargando producto…"><div aria-label="Cargando producto" /></Spin>;
+  if (product.isPending) return <Spin description="Cargando producto…"><div aria-label="Cargando producto" /></Spin>;
   if (product.isError) {
     if (product.error instanceof ApiError && product.error.statusCode === 404) {
       return <Result status="404" title="Producto no encontrado" extra={<Link href="/products">Volver al listado</Link>} />;

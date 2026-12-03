@@ -62,7 +62,8 @@ Producto en JSON (camelCase, fechas UTC ISO 8601 sin milisegundos):
   `[{ "code": "BEB-ENE", "categoryCode": "BEB" }]`; categoría inexistente → 404.
 
 Login (D4, D5): `GET /auth/login?username=&password=` → 200
-`{ "token": "<jwt>", "user": { "username": "admin@prueba.local", "role": "admin" } }`. Credenciales
+`{ "accessToken": "<jwt>" }`, tal como pide el PDF. El Front lee `username` y `role` del payload del JWT
+y guarda el token en `localStorage` bajo la clave `accessToken`. Credenciales
 incorrectas → 401 con el mensaje único «Usuario o contraseña incorrectos.»; faltan parámetros → 400. El JWT
 es HS256, lo firma la API con `JWT_SECRET` (D2), expira según `JWT_EXPIRES_IN` (8h, D3) y lleva `sub`,
 `username` y `role`. El header `X-Jwt-Secret` se ignora.

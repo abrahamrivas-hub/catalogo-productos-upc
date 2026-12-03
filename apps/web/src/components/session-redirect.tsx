@@ -10,5 +10,5 @@ export function SessionRedirect() {
   useEffect(() => {
     router.replace(getSession() ? "/products" : "/login");
   }, [router]);
-  return <Spin tip="Cargando sesión…"><div aria-label="Cargando sesión" /></Spin>;
+  return <Spin description="Cargando sesión…"><div aria-label="Cargando sesión" /></Spin>;
 }

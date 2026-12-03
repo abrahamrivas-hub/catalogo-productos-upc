@@ -5,30 +5,42 @@ export type User = {
 
 export type Session = { token: string; user: User };
 
-export function getSession(): Session | null {
+export const TOKEN_KEY = "accessToken";
+
+/** Lee el usuario y el rol del payload del JWT; devuelve null si el token no es legible o ya expiró. */
+export function sessionFromToken(token: string): Session | null {
   try {
-    const token = localStorage.getItem("token");
-    const storedUser = localStorage.getItem("user");
-    if (!token || !storedUser) return null;
-    const user: unknown = JSON.parse(storedUser);
+    const encoded = token.split(".")[1];
+    if (!encoded) return null;
+    const base64 = encoded.replace(/-/g, "+").replace(/_/g, "/");
+    const bytes = Uint8Array.from(atob(base64), (char) => char.charCodeAt(0));
+    const payload: unknown = JSON.parse(new TextDecoder().decode(bytes));
     if (
-      typeof user !== "object" || user === null ||
-      !("username" in user) || typeof user.username !== "string" ||
-      !("role" in user) || (user.role !== "admin" && user.role !== "manager")
+      typeof payload !== "object" || payload === null ||
+      !("username" in payload) || typeof payload.username !== "string" ||
+      !("role" in payload) || (payload.role !== "admin" && payload.role !== "manager")
     ) return null;
-    return { token, user: { username: user.username, role: user.role } };
+    if ("exp" in payload && typeof payload.exp === "number" && payload.exp * 1000 <= Date.now()) return null;
+    return { token, user: { username: payload.username, role: payload.role } };
   } catch {
     return null;
   }
 }
 
-export function saveSession(session: Session): void {
-  localStorage.setItem("token", session.token);
-  localStorage.setItem("user", JSON.stringify(session.user));
+export function getSession(): Session | null {
+  try {
+    const token = localStorage.getItem(TOKEN_KEY);
+    return token ? sessionFromToken(token) : null;
+  } catch {
+    return null;
+  }
+}
+
+export function saveSession(token: string): void {
+  localStorage.setItem(TOKEN_KEY, token);
 }
 
 export function logout(): void {
-  localStorage.removeItem("token");
-  localStorage.removeItem("user");
+  localStorage.removeItem(TOKEN_KEY);
   window.location.replace("/login");
 }
