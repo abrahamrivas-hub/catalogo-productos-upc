@@ -43,15 +43,13 @@ export class HttpExceptionFilter implements ExceptionFilter {
     exception: unknown,
     request: Request,
   ): { statusCode: number; message: string[] } {
-    if (exception instanceof HttpException) {
-      const body = exception.getResponse();
-      const raw =
-        typeof body === 'object' && body !== null && 'message' in body
-          ? (body as { message: unknown }).message
-          : body;
+    if (
+      exception instanceof HttpException &&
+      exception.getStatus() < HttpStatus.INTERNAL_SERVER_ERROR
+    ) {
       return {
         statusCode: exception.getStatus(),
-        message: (Array.isArray(raw) ? raw : [raw]).map(String),
+        message: this.messagesOf(exception),
       };
     }
     if (
@@ -65,5 +63,24 @@ export class HttpExceptionFilter implements ExceptionFilter {
       exception instanceof Error ? exception.stack : String(exception),
     );
     return { statusCode: 500, message: ['Error interno del servidor.'] };
+  }
+
+  private messagesOf(exception: HttpException): string[] {
+    if (exception.cause instanceof SyntaxError) {
+      return ['El cuerpo de la petición no es un JSON válido.'];
+    }
+    const body = exception.getResponse();
+    const raw =
+      typeof body === 'object' && body !== null && 'message' in body
+        ? (body as { message: unknown }).message
+        : body;
+    const messages = (Array.isArray(raw) ? raw : [raw]).map(String);
+    if (
+      exception.getStatus() === HttpStatus.NOT_FOUND &&
+      messages.some((message) => message.startsWith('Cannot '))
+    ) {
+      return ['La ruta no existe.'];
+    }
+    return messages;
   }
 }

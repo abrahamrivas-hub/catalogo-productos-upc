@@ -29,6 +29,6 @@ export class ProductInputDto {
   subCategoryCode: string;
 
   @IsOptional()
-  @IsString()
+  @IsString({ message: 'token debe ser texto' })
   token?: string;
 }
