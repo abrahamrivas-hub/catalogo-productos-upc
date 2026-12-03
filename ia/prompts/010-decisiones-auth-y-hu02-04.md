@@ -17,8 +17,15 @@ Verifica con curl, como admin y como manager: 401, 403, 404, 400 y 409. Revisió
 
 ## Resultado
 
-Pendiente.
+Decisiones aprobadas y contrato HTTP cerrado (`4ad84d5`). API implementada por el coordinador en
+`feat/api-auth-productos` (merge `9d814f3`); Front por Codex en `feat-web-login-listado` (merge `482f87f`).
+Verificación final en `dev`: `pnpm build`, `pnpm lint` y 17 pruebas en verde en un worktree limpio; matriz curl
+30/30 con admin y manager (401 sin token, token alterado y login fallido; 403 en POST/PATCH/DELETE de manager;
+404 producto y categoría inexistentes; 400 id mal formado, obligatorios, UPC de 11 dígitos, subcategoría ajena y
+campo no permitido; 409 UPC repetido al crear y al editar; 201/200/204 del CRUD admin). JWT con `exp - iat = 28800`.
+CORS solo para `http://localhost:3001`. Índice `products_subcategory_code_idx` creado.
 
 ## Revisión
 
-Pendiente.
+Aceptado. Cambios fuera del pedido, documentados en `docs/architecture.md`: `source_id` nulo para productos
+creados por la API y `CORS_ORIGIN` como lista separada por comas.

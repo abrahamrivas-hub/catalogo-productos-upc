@@ -30,6 +30,9 @@ El reparto de roles y el formato de registro están en `../docs/orquestacion.md`
 | 2026-12-03 | Claude | 008 | D1, D7, D12, D14 y despacho de HU-01 | Aceptado | Aprobadas por el candidato |
 | 2026-12-03 | Claude → Codex | 009 | HU-01: esquema, staging y `pnpm db:load` | Aceptado | Revisión cruzada sin bloqueos; dos cargas idénticas y 120 filas conciliadas |
 | 2026-12-03 | Claude | 010 | D2-D6, D8-D11, D13 y HU-02/03/04 en paralelo | Aceptado | Aprobadas por el candidato; contrato HTTP cerrado antes de paralelizar |
+| 2026-12-03 | Claude → Codex | 011 | Front: login, sesión, listado, detalle, eliminar admin | Aceptado | Revisado por el coordinador; probado en navegador con admin y manager |
+| 2026-12-03 | Claude → Codex | 012 | CORS para probar en 3011 | Modificado | `CORS_ORIGIN` admite lista; la API se cayó por un `build` en el checkout con watch y se reinició |
+| 2026-12-03 | Claude → Codex | 013 | Revisión cruzada de la API | Aceptado | Sin bloqueantes; se corrigieron el 5xx con detalle expuesto (D6), textos en inglés y `body.token` en GET |
 
 ## Reglas de la bitácora
 

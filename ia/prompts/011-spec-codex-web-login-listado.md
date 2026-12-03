@@ -53,8 +53,11 @@ Commits, archivos clave, decisiones de UI que tomaste, lo probado y lo no probad
 
 ## Resultado
 
-Pendiente.
+Commits `775e428`, `04df25e`, `2de09a0`, `0fd584f`, `118a520`: cliente HTTP único, sesión en localStorage, login,
+layout autenticado con logout, listado con las seis columnas, detalle con auditoría y eliminar con `Popconfirm`
+solo para admin. Build y lint en verde. Codex lo probó en Chrome (Playwright headless, sin mocks) contra la API real:
+admin y manager, eliminar desde listado y detalle con productos temporales, 404, logout, 401 con token alterado.
 
 ## Revisión
 
-Pendiente.
+Aceptado tras revisión del coordinador. Integrado en `dev` (`482f87f`).
