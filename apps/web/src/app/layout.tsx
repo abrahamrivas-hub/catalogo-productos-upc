@@ -11,7 +11,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es">
+    <html lang="es" style={{ scrollPaddingTop: "5rem" }}>
       <body>
         <AntdRegistry>
           <Providers>{children}</Providers>
